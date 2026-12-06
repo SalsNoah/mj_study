@@ -772,7 +772,9 @@ export class LocalStorageRepository {
     }, expectedRaw);
   }
 
-  addProblems(store: Store, problems: Problem[], tagName?: string): SaveResult {
+  addProblems(store: Store, problems: Problem[], tagName?: string, keepIds = false): SaveResult {
+    const current = keepIds ? this.checkCurrentWrite(store) : null;
+    if (current && !current.ok) return current;
     let tags = [...store.tags];
     let tagId: string | undefined;
     if (tagName) {
@@ -792,7 +794,8 @@ export class LocalStorageRepository {
     const nextProblems = [...store.problems];
     const nextStudy = [...store.study];
     for (const p of problems) {
-      const id = createId('prob');
+      const id = keepIds ? p.id : createId('prob');
+      if (keepIds && nextProblems.some((x) => x.id === id)) continue;
       const problem: Problem = {
         ...p,
         id,
@@ -818,11 +821,12 @@ export class LocalStorageRepository {
         lastReviewedAt: null,
       });
     }
+    if (keepIds && nextProblems.length === store.problems.length) return { ok: true, store };
     return this.persist({
       ...store,
       tags,
       problems: nextProblems,
       study: nextStudy,
-    });
+    }, current?.raw);
   }
 }

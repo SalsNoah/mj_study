@@ -12,6 +12,8 @@ import { MaterialsPage } from '@/features/materials/MaterialsPage';
 import { MaterialDetailPage } from '@/features/materials/MaterialDetailPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { ImportPage } from '@/features/import/ImportPage';
+import { NagaPage } from '@/features/naga/NagaPage';
+import { reportEndpoint } from '@/features/naga/reportEndpoint';
 import './styles.css';
 import '@/features/materials/materials.css';
 import './themeBackgrounds.css';
@@ -100,6 +102,7 @@ function AppRoutes() {
           <Route path="/records" element={<RecordsPage />} />
           <Route path="/materials" element={<MaterialsPage />} />
           <Route path="/materials/:id" element={<MaterialDetailPage />} />
+          {reportEndpoint() && <Route path="/topics/naga" element={<NagaPage />} />}
           <Route path="/import" element={<ImportPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

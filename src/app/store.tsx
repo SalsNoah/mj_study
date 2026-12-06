@@ -47,7 +47,7 @@ type AppState = {
   clearAll: () => SaveResult;
   exportJson: () => string;
   importJson: (text: string, mode: 'merge' | 'replace') => SaveResult;
-  addProblems: (problems: Problem[], tagName?: string) => SaveResult;
+  addProblems: (problems: Problem[], tagName?: string, keepIds?: boolean) => SaveResult;
   updateSampleCatalog: (selectedIds: string[]) => SaveResult;
   removeSampleCatalog: (expectedIds: string[]) => SaveResult;
   restoreSampleCatalog: (backupId: string) => ReturnType<LocalStorageRepository['restoreSampleCatalog']>;
@@ -146,7 +146,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     clearAll: () => applySave(repo.clearAll()),
     exportJson: () => repo.exportJson(store),
     importJson: (text, mode) => applySave(repo.importJson(store, text, mode)),
-    addProblems: (problems, tagName) => applySave(repo.addProblems(store, problems, tagName)),
+    addProblems: (problems, tagName, keepIds) => applySave(repo.addProblems(store, problems, tagName, keepIds)),
     updateSampleCatalog: (ids) => applySave(repo.updateSampleCatalog(store, ids)),
     removeSampleCatalog: (ids) => applySave(repo.removeSampleCatalog(store, ids)),
     restoreSampleCatalog: (id) => {

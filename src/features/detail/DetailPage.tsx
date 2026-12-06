@@ -1,3 +1,4 @@
+import { nagaReportLink } from '@/features/naga/history';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '@/app/store';
@@ -142,6 +143,7 @@ export function DetailPage() {
         <section className="panel">
           <h2 className="section-title">解説</h2>
           <p className="prewrap">{problem.explanation}</p>
+          {nagaReportLink(problem.sourceUrl) && <a className="naga-report-link" href={problem.sourceUrl} target="_blank" rel="noopener noreferrer">{problem.sourceUrl}</a>}
         </section>
       )}
       {problem.privateMemo && (
@@ -150,7 +152,7 @@ export function DetailPage() {
           <p className="prewrap">{problem.privateMemo}</p>
         </section>
       )}
-      {problem.sourceUrl && (
+      {problem.sourceUrl && !(nagaReportLink(problem.sourceUrl) && problem.explanation) && (
         <p>
           出典:{' '}
           <a href={problem.sourceUrl} target="_blank" rel="noopener noreferrer">

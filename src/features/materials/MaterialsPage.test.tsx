@@ -88,8 +88,9 @@ it('shows an empty list with a URL form and an exact 学習教材 navigation ite
   expect(host.textContent).toContain('教材はまだありません。');
   expect(field('URL').getAttribute('type')).toBe('url');
   const navigation = host.querySelector('[aria-label="メインナビ"]')!;
-  expect([...navigation.querySelectorAll('a')].map((link) => link.textContent)).toEqual(['作成', '学習帳', 'テスト', '学習教材', '記録帳', '設定']);
+  expect([...navigation.querySelectorAll('a')].map((link) => link.textContent)).toEqual(['作成', '学習帳', 'テスト', '学習教材', 'NAGA', '記録帳', '設定']);
   expect(navigation.querySelector('[aria-current="page"]')!.textContent).toBe('学習教材');
+  expect(navigation.querySelector('wbr, br')).toBeNull();
   expect(persisted().materialStudyEvents).toHaveLength(0);
 });
 

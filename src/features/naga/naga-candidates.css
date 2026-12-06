@@ -1,0 +1,37 @@
+.naga-candidates{min-width:0}
+.naga-candidate-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-block:.65rem}
+.naga-candidate-nav select{width:100%;min-height:44px;min-width:0}
+.naga-candidate-jump{grid-column:1/-1}
+.naga-candidate-count{margin-block:.6rem .35rem}
+.naga-candidate-actions .btn,.naga-candidates .naga-saved>.btn{min-height:44px}
+.naga-candidates .naga-preview{padding:.25rem;cursor:default}
+.naga-row:focus-visible,.naga-registration-feedback:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.naga-full-board{background:#183d33;color:#f3fcf6;border-radius:.55rem;padding:.6rem;margin:0;display:grid;gap:.6rem;min-width:0;overflow-wrap:anywhere}
+.naga-full-board figcaption,.naga-board-seat-heading,.naga-board-dora{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem}
+.naga-full-board figcaption,.naga-board-seat-heading{justify-content:space-between}
+.naga-full-board figcaption span,.naga-board-legend,.naga-board-label,.naga-board-empty{font-size:.76rem;color:#d6eadf}
+.naga-board-seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.4rem}
+.naga-board-seat{border:1px solid #629382;background:#234b3f;border-radius:.4rem;min-width:0;padding:.4rem;font-size:.85rem}
+.naga-board-seat-content{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:.3rem}
+.naga-board-seat-content>div+div{border-inline-start:1px solid #73a394;padding-inline-start:.3rem}
+.naga-board-label,.naga-board-empty{display:block}
+.naga-board-empty{padding-block:.25rem}
+.naga-board-river{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.naga-board-tiles{display:flex;gap:2px;align-items:end;min-width:0}
+.naga-board-melds{display:flex;flex-direction:column-reverse;gap:.2rem}
+.naga-board-tile{display:inline-grid;align-items:end;box-sizing:border-box;min-width:0;max-width:1.3rem;aspect-ratio:66/90;width:100%;position:relative}
+.naga-board-tile.is-sideways{aspect-ratio:90/66}
+.naga-board-tile.is-face-down{background:#a3b8ae;border:2px solid #57776b;border-radius:.16em}
+.naga-board-tile.is-tsumogiri .tile-face{filter:grayscale(.78) brightness(.76)}
+.naga-board-tile.is-taken{outline:2px solid #ff7373;outline-offset:-2px;border-radius:.13em}
+.naga-board-tile.is-taken::after,.naga-board-tile.is-reach::after{position:absolute;pointer-events:none;content:""}
+.naga-board-tile.is-reach::after{inset:auto 15% 8%;height:2px;background:#fdd69c}
+.naga-board-tile .tile-face{min-width:0}
+.naga-board-stack{display:flex;min-width:0;width:100%;max-width:1.3rem;flex-direction:column}
+.naga-board-own .naga-board-draw{margin-inline-start:.25rem;display:flex;width:100%;max-width:1.3rem;min-width:0}
+.naga-board-own{display:grid;gap:.3rem}
+.naga-board-legend{margin:0}
+@media(max-width:400px){
+ .naga-candidate-nav{grid-template-columns:minmax(0,1fr)}
+ .naga-candidate-jump{grid-column:auto}
+}
