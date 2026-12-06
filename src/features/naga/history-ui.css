@@ -1,0 +1,12 @@
+.naga-history-filters{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin:.75rem 0}
+.naga-history-filters .field{flex:1 1 130px;min-width:0}
+.naga-history-filters input{width:100%;min-width:0;box-sizing:border-box}
+.naga-report-cards>li{padding:.75rem;border:1px solid var(--border);border-radius:.65rem;min-width:0}
+.naga-report-cards .naga-saved{align-items:center}
+.naga-history-memo{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .25rem}
+.naga-history-seat{margin:.5rem 0}
+.naga-history-seat ul{margin:.2rem 0;padding-inline-start:1.2rem}
+.naga-individual-row{scroll-margin-block:1rem 6rem}
+.naga-receipt{margin:.5rem 0}
+.naga-receipt-state{overflow-wrap:anywhere}
+.naga-receipt-state time{white-space:nowrap;display:block}

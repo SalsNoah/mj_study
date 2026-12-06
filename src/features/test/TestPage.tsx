@@ -1,3 +1,4 @@
+import { nagaReportLink } from '@/features/naga/history';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '@/app/store';
@@ -414,6 +415,7 @@ export function TestPage() {
           tabs={[{ value: 'notes', label: '解説' }, { value: 'ukeire', label: '受入れ' }]} />
         <div {...viewPanelProps('answer-view', 'notes', answerView)} className="panel">
           {current.explanation && <p className="prewrap">{current.explanation}</p>}
+          {answerView === 'notes' && nagaReportLink(current.sourceUrl) && <a className="naga-report-link" href={current.sourceUrl} target="_blank" rel="noopener noreferrer">{current.sourceUrl}</a>}
           <ExplanationAttachments attachments={current.attachments}
             sessionKey={`${sessionId.current}:${index}:${current.id}`} visible={answerView === 'notes'} />
           {current.tagIds.length > 0 && (

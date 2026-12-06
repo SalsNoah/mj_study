@@ -1,0 +1,7 @@
+.naga-import-advanced { margin-block: .4rem; }
+.naga-import-advanced > summary { min-height: 44px; align-content:center; padding-inline: .1rem; cursor:pointer; }
+.naga-import-receipt { overflow-wrap:anywhere; margin-block:.45rem; font-weight:600; font-size: .92rem; }
+.naga-import-warning { margin-block:.55rem; }
+.naga-import-warning > p { margin-block:.4rem; overflow-wrap:anywhere; }
+.naga-controls [aria-invalid="true"] { outline:1px solid currentColor; }
+.naga-controls [type=submit], .naga-controls button[type=button] { min-height:44px; }
